@@ -1,40 +1,176 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Nderes Quran
 
-## Getting Started
+Aplikasi web modern untuk membaca, mendengarkan, dan memahami Al-Quran dengan AI companion yang memberikan nasihat berdasarkan ayat-ayat suci.
 
-First, run the development server:
+## ✨ Fitur
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- 📖 **Pembaca Al-Quran**: Baca Al-Quran dengan terjemahan bahasa Indonesia
+- 🔊 **Audio Player**: Dengarkan bacaan Al-Quran dengan berbagai reciter
+- 🤖 **AI Companion**: Chat dengan AI yang memberikan nasihat berdasarkan Al-Quran
+- 💝 **Favorit**: Simpan ayat-ayat favorit
+- 🔍 **Pencarian**: Cari surah dan ayat dengan mudah
+- 📱 **Responsive**: Tampilan yang optimal di semua perangkat
+- 🎨 **Modern UI**: Interface yang indah dengan animasi smooth
+- 🌙 **Dark Mode**: Tema gelap yang nyaman untuk mata
+- 🔤 **Font Arabic**: Font khusus untuk teks Arab yang indah
+
+## 🚀 Teknologi
+
+- **Frontend**: Next.js 15, React 19, TypeScript
+- **Styling**: Tailwind CSS 4, Framer Motion
+- **AI**: Google Gemini Pro
+- **API**: Quran.com API
+- **Icons**: Lucide React
+
+## 📋 Prasyarat
+
+- Node.js 18+
+- npm atau yarn
+- API Key Google Gemini
+
+## 🛠️ Instalasi
+
+1. **Clone repository**
+
+   ```bash
+   git clone <repository-url>
+   cd nderes-quran
+   ```
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   # atau
+   yarn install
+   ```
+
+3. **Setup environment variables**
+
+   Buat file `.env.local` di root project:
+
+   ```env
+   NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key_here
+   NEXT_PUBLIC_QURAN_API_BASE=https://api.quran.com/api/v4
+   NEXT_PUBLIC_QURAN_AUDIO_API=https://verses.quran.com
+   ```
+
+   **Cara mendapatkan Gemini API Key:**
+
+   1. Kunjungi [Google AI Studio](https://makersuite.google.com/app/apikey)
+   2. Login dengan akun Google
+   3. Klik "Create API Key"
+   4. Copy API key dan paste ke `.env.local`
+
+4. **Jalankan development server**
+
+   ```bash
+   npm run dev
+   # atau
+   yarn dev
+   ```
+
+5. **Buka browser**
+
+   Kunjungi [http://localhost:3000](http://localhost:3000)
+
+## 📁 Struktur Project
+
+```
+nderes-quran/
+├── components/          # Komponen React
+│   ├── ui/             # Komponen UI dasar
+│   ├── QuranReader.tsx # Pembaca Al-Quran
+│   └── AIChat.tsx      # Chat AI
+├── lib/                # Utilities dan API
+│   ├── api.ts          # Quran API functions
+│   ├── gemini.ts       # Gemini AI functions
+│   └── utils.ts        # Helper functions
+├── pages/              # Next.js pages
+│   ├── api/            # API routes
+│   └── index.tsx       # Home page
+├── styles/             # Global styles
+└── public/             # Static assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎯 Cara Penggunaan
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+### Membaca Al-Quran
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+1. Pilih tab "Al-Quran" di navigasi
+2. Cari surah yang ingin dibaca
+3. Klik surah untuk melihat daftar ayat
+4. Klik tombol play untuk mendengarkan audio
+5. Klik hati untuk menandai ayat favorit
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+### Chat dengan AI
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Pilih tab "AI Companion"
+2. Ketik perasaan atau pertanyaan Anda
+3. AI akan memberikan nasihat berdasarkan Al-Quran
+4. Lihat referensi ayat yang relevan
 
-## Learn More
+### Dark Mode
 
-To learn more about Next.js, take a look at the following resources:
+1. Klik tombol tema (☀️/🌙) di header
+2. Tema akan otomatis tersimpan di browser
+3. Tema akan mengikuti preferensi sistem secara default
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+## 🔧 Konfigurasi
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Mengubah Reciter Audio
 
-## Deploy on Vercel
+Edit file `lib/api.ts` dan ubah `reciterId` di function `getAudio()`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Mengubah Terjemahan
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+Edit file `lib/api.ts` dan ubah parameter `language` di function `getTranslations()`.
+
+### Mengubah Tema
+
+Edit file `styles/globals.css` untuk mengubah warna dan styling.
+
+## 🐛 Troubleshooting
+
+### Error "Gemini API key not configured"
+
+- Pastikan file `.env.local` sudah dibuat
+- Pastikan `NEXT_PUBLIC_GEMINI_API_KEY` sudah diisi dengan benar
+- Restart development server
+
+### Error "Failed to fetch Quran data"
+
+- Periksa koneksi internet
+- API Quran.com mungkin sedang maintenance
+
+### Audio tidak bisa diputar
+
+- Periksa koneksi internet
+- Browser mungkin memblokir autoplay audio
+
+## 🤝 Kontribusi
+
+1. Fork repository
+2. Buat feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit perubahan (`git commit -m 'Add some AmazingFeature'`)
+4. Push ke branch (`git push origin feature/AmazingFeature`)
+5. Buat Pull Request
+
+## 📄 Lisensi
+
+Project ini menggunakan lisensi MIT. Lihat file `LICENSE` untuk detail.
+
+## 🙏 Acknowledgments
+
+- [Quran.com API](https://quran.com/api) untuk data Al-Quran
+- [Google Gemini](https://ai.google.dev/) untuk AI capabilities
+- [Next.js](https://nextjs.org/) untuk framework
+- [Tailwind CSS](https://tailwindcss.com/) untuk styling
+
+## 📞 Support
+
+Jika ada pertanyaan atau masalah, silakan buat issue di repository ini.
+
+---
+
+**Dibuat dengan ❤️ untuk umat Islam**
